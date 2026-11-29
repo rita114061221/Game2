@@ -1,0 +1,57 @@
+project_id: assistive-lab
+mode: checkpoint
+current_phase: sdlc-build
+requirements_version: 0.1
+gate_status: build-in-progress
+dt_handoff: approved
+sdlc_release: pending
+final_acceptance: pending
+confirmed:
+  - "產品名稱：智慧輔具工程師（Assistive Lab）"
+  - "學習者：高中生與大學生"
+  - "教學主題：Arduino 電路設計與智慧輔具製作"
+  - "兩關：LED 接線與程式控制；超音波感測器與蜂鳴器導盲輔具"
+  - "第一人稱元件操作、接線、程式編輯、電路測試、通關 KEY、分關評分與學習成果"
+  - "交付需可部署至 GitHub Pages 或 Netlify"
+  - "教育目標採平衡基準：wL=0.40, wE=0.20, wM=0.15, wA=0.25"
+  - "猜題與資訊負荷採中度扣分：pG=0.15, pC=0.10"
+  - "玩法選定：C Fault Detective；兩關採線索、檢查、修復、重測與簡短因果說明流程"
+  - "視覺方向選定：03 工業診斷台；石板灰、琥珀故障提示、受控診斷格線與示波器線索"
+assumptions:
+  - "評分作為形成性遊戲回饋；沒有正式研究評量或使用者追蹤需求。"
+  - "學習與教育診斷資料留在本機瀏覽器，不傳送到第三方。"
+  - "目前未設定 G 或 C 硬性淘汰門檻。"
+  - "視覺參考只抽取第一人稱工作桌、寫實電子零件與步驟式任務操作；美術與資產皆需原創。"
+open_questions:
+  - "Godot 4.7.2 Web 匯出範本在此工作環境無法下載；已另行交付獨立靜態 HTML 遊戲。"
+artifacts:
+  project_state: project-state.yaml
+  brief: project-brief.md
+  gameplay_tournament: gameplay-tournament.md
+  decision_log: decision-log.md
+  visual_directions: visual-directions.html
+  system_specification: system-spec.md
+  traceability: traceability.md
+  reference: "Steam Electrician Simulator store page"
+visual_review:
+  options: ["01 暗色精密工坊", "02 明亮教學工坊", "03 工業診斷台"]
+  status: selected-03
+design_review:
+  status: approved
+  recommended_architecture: "Godot 4.7.2 GDScript Web export, Blender 5.3 authored GLB models, static hosting"
+  export_templates: unavailable (GitHub host DNS lookup failed; standalone HTML is deployed instead)
+required_tests:
+  - "確認兩關的端子接線、可編輯程式、測試回饋、評分與 KEY 解鎖流程。"
+  - "確認繁體中文可讀性、鍵盤/滑鼠/觸控操作與手機版版面。"
+  - "確認完成頁能呈現學習成果且進度保存方式明確。"
+passed_tests:
+  - "Godot 4.7.2 headless runtime started with no script/runtime errors."
+  - "Standalone classic-script web runtime passed Node.js syntax check. The GLB is embedded so local file:// launches do not depend on cross-origin model fetch."
+  - "Blender 5.3 generated editable blend source and a 2.3 MB GLB model."
+known_limitations:
+  - "Standalone web game loads pinned Three.js and fonts from public CDNs; players need internet access."
+  - "Native Godot Web export preset is included, but its official export template could not be fetched because GitHub host DNS lookup failed in this environment."
+
+web_game: index.html
+blender_scene: authoring/assistive_lab_workbench.blend
+web_deployment_dir: docs
