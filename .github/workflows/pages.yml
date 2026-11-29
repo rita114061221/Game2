@@ -1,4 +1,4 @@
-name: Deploy Assistive Lab to GitHub Pages
+name: Deploy Arduino Circuit Lab to GitHub Pages
 on:
   push:
     branches: [main]
@@ -22,6 +22,22 @@ jobs:
         uses: actions/checkout@v6
       - name: Configure Pages
         uses: actions/configure-pages@v5
+      - name: Set game title
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          page = Path("index.html")
+          html = page.read_text(encoding="utf-8")
+          replacements = {
+              "智慧輔具工程師 Assistive Lab：第一人稱 Arduino 電路偵錯教學遊戲": "Arduino 電路實驗室：LED 與超音波｜第一人稱電路偵錯教學遊戲",
+              "<title>智慧輔具工程師 | Assistive Lab</title>": "<title>Arduino 電路實驗室：LED 與超音波</title>",
+              "ASSISTIVE LAB <span style=\"color:#879398\">/ 智慧輔具工程師</span>": "CIRCUIT LAB <span style=\"color:#879398\">/ Arduino 電路實驗室</span>",
+              "ASSISTIVE LAB / LEARNING OUTCOMES": "CIRCUIT LAB / LEARNING OUTCOMES",
+          }
+          for old, new in replacements.items():
+              html = html.replace(old, new)
+          page.write_text(html, encoding="utf-8")
+          PY
       - name: Upload site
         uses: actions/upload-pages-artifact@v4
         with:
